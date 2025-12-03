@@ -6,7 +6,7 @@ on:
 
 jobs:
   docker:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -26,7 +26,7 @@ jobs:
           registry: ghcr.io
           username: ${{ github.repository_owner }}
           password: ${{ secrets.GITHUB_TOKEN }}
-          
+
       - name: Extract version from tag
         id: version
         run: |
@@ -44,6 +44,6 @@ jobs:
             ghcr.io/rishikanthc/scriberr:latest-cuda128
 
       - name: Verify multi-platform image
-        run: |
+        run: |-
           docker buildx imagetools inspect ghcr.io/rishikanthc/scriberr:${{ steps.version.outputs.version }}-cuda128
           docker buildx imagetools inspect ghcr.io/rishikanthc/scriberr:latest-cuda128

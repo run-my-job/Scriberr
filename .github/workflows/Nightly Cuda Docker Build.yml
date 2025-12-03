@@ -9,7 +9,7 @@ on:
 jobs:
   docker:
     if: github.event.pull_request.merged == true
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -40,5 +40,5 @@ jobs:
             ghcr.io/rishikanthc/scriberr:nightly-cuda128
 
       - name: Verify multi-platform image
-        run: |
+        run: |-
           docker buildx imagetools inspect ghcr.io/rishikanthc/scriberr:nightly-cuda128
